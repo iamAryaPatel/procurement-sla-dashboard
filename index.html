@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Procurement SLA | Analytics</title>
+<link rel="stylesheet" href="assets/dashboard.css"><link rel="stylesheet" href="web/site.css">
+<script defer src="web/plotly.js"></script><script defer src="web/app.js"></script>
+</head><body>
+<header><a href="#home" class="brand"><i></i>Procurement SLA</a>
+<nav><a href="#home">Overview</a><a href="#dashboard">Dashboard</a><a href="#upload">Upload file</a></nav></header>
+<main id="home">
+<div class="hero">
+<div class="intro"><small>Procurement analytics</small><h1>See where orders <em>slow down.</em></h1>
+<p>Track procurement against service level agreements (SLAs), from the first request for a quote to order closure.</p>
+<a class="action" href="#dashboard">Open dashboard &#8599;</a><a class="upload-link" href="#upload">Upload your data</a></div>
+<div class="summary"><div class="summaryHead"><b>SLA overview</b><span>Sample workbook</span></div>
+<div class="summaryBody"><div class="ring" style="--green:83.36%;--within:87.53%"><div><strong>87.5%</strong>Within SLA</div></div>
+<div><div class="key"><i></i>Green<b>14,260</b></div><div class="key"><i></i>Yellow<b>713</b></div><div class="key"><i></i>Red<b>2,133</b></div></div></div>
+<div class="summaryFoot">17,106 indents<span>86 managers</span></div></div></div>
+<div id="uses"><small>Use cases</small><h2>From monthly reviews to daily follow-ups</h2>
+<div class="cases"><article><b>01</b><h3>Review SLA breaches</h3><p>Filter red indents by manager and download the list for your next follow-up.</p></article>
+<article><b>02</b><h3>Find slow stages</h3><p>Compare monthly averages for quotes, technical reviews and approvals to spot recurring delays.</p></article>
+<article><b>03</b><h3>Explore another dataset</h3><p>Open your own spreadsheet, choose a measure and compare teams, products or regions.</p></article></div></div>
+<section id="about"><small>About the project</small><h2>How to read the dashboard</h2>
+<p>Each procurement row represents an indent, an internal request to purchase goods or services.</p>
+<details><summary>What counts as within SLA?</summary><p>Green and yellow count as within SLA. Red indicates a breach.</p></details>
+<details><summary>How are monthly averages calculated?</summary><p>Each stage shows average days by actual closure month. Undated records stay in totals and exports. Zero total ageing without an approval date is treated as missing.</p></details>
+<details><summary>Where do uploads go?</summary><p>Your file is read in this browser. Reload the page to clear it. The sample dashboard uses the public repository workbook.</p></details></section></main>
+<main id="dashboard" hidden><small>Analytics workspace</small><h1>Procurement SLA Compliance Dashboard</h1>
+<p role="status"></p><div id="proc"></div></main>
+<main id="upload" hidden><small>Dashboard builder</small><h1>Explore your own data</h1>
+<label class="drop"><b>Choose a file or drop it here</b><p>Excel (.xlsx, .xlsm) or UTF-8 CSV · 25 MB max · Headers in row one</p>
+<input id="file" type="file" accept=".xlsx,.xlsm,.csv"></label><p>Files stay in your browser. Reload to clear your data.</p>
+<p role="status"></p><label hidden id="sheets">Worksheet <select></select></label><div id="custom"></div></main>
+</body></html>
